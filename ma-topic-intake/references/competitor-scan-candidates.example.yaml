@@ -9,7 +9,14 @@
 #   pico.exclude_terms           another population or line: caps a title at PARTIAL
 #   key_trials                   the new evidence that justifies the review; a recent review published
 #                                on/after the newest date may already contain it -> "equivalent"
-#   assessments                  the human gates (null = not assessed yet -> PENDING_REVIEW, never GO)
+#   assessments                  the human gates (null = not assessed yet -> PENDING_REVIEW, never GO;
+#                                false -> REJECT of the scheme as designed). Beyond connected_rct_network /
+#                                transitivity / substantive_novelty, the four prescan checks are mandatory
+#                                (references/prescan-four-checks.md): competitor_actual_coverage (prior
+#                                reviews' supplements/subgroup networks read), arm_level_background (per-arm
+#                                shared background; combination arms keep their randomised edge),
+#                                outcome_definition_strata (strict outcome/time-point connectivity),
+#                                trial_family_dedup (reports clustered to trial families)
 #   adjudications                after reading a flagged record (key: CRD…, INPLASY…, OSF:<id>, or PMID:…): overlap | different
 #
 # Run (from tooling/python):
@@ -35,7 +42,9 @@ candidates:
       exclude_terms: ["immune thrombocytopenia", "ITP"]
     key_trials:
       - {name: "RECITE (romiplostim phase III)", date: "2026-03"}
-    assessments: {connected_rct_network: null, transitivity: null, substantive_novelty: null}
+    assessments: {connected_rct_network: null, transitivity: null, substantive_novelty: null,
+                  competitor_actual_coverage: null, arm_level_background: null,
+                  outcome_definition_strata: null, trial_family_dedup: null}
     adjudications:
       CRD420261434452: {verdict: overlap, note: "romiplostim vs placebo/SOC/alternatives for CIT, registered after RECITE"}
 
@@ -57,7 +66,9 @@ candidates:
     key_trials:
       - {name: "TRYBECA-1", pmid: "41187298", date: "2025-12"}
       - {name: "NAPAN", pmid: "41921365", date: "2026-05"}
-    assessments: {connected_rct_network: null, transitivity: null, substantive_novelty: null}
+    assessments: {connected_rct_network: null, transitivity: null, substantive_novelty: null,
+                  competitor_actual_coverage: null, arm_level_background: null,
+                  outcome_definition_strata: null, trial_family_dedup: null}
     adjudications:
       # Different population (post-FOLFIRINOX/NALIRIFOX), confirmed in the 2026 review.
       CRD420251276176: {verdict: different, note: "post-FOLFIRINOX/NALIRIFOX population"}
@@ -75,7 +86,9 @@ candidates:
       outcomes: ["CD34+ yield", "apheresis sessions"]
     key_trials:
       - {name: "GENESIS (motixafortide phase III)", date: "2023-05"}
-    assessments: {connected_rct_network: null, transitivity: null, substantive_novelty: null}
+    assessments: {connected_rct_network: null, transitivity: null, substantive_novelty: null,
+                  competitor_actual_coverage: null, arm_level_background: null,
+                  outcome_definition_strata: null, trial_family_dedup: null}
 
   - id: gist-later-line-tki
     title: "TKIs after imatinib failure in GIST: a line-specific network meta-analysis"
@@ -92,4 +105,6 @@ candidates:
     previous_nma: {pmid: "33131035"}
     key_trials:
       - {name: "INTRIGUE", pmid: "35947817", date: "2022-08"}
-    assessments: {connected_rct_network: null, transitivity: null, substantive_novelty: null}
+    assessments: {connected_rct_network: null, transitivity: null, substantive_novelty: null,
+                  competitor_actual_coverage: null, arm_level_background: null,
+                  outcome_definition_strata: null, trial_family_dedup: null}

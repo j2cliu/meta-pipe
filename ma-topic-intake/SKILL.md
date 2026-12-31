@@ -64,6 +64,22 @@ Turn the raw topic into a formal protocol and a search-ready research question.
 
    Matching is title-level: open every flagged record before acting on it. Record the final
    decision and the CRD / INPLASY / OSF / PMID numbers you adjudicated in `01_protocol/decision-log.md`.
+
+   **Prescan four checks (mandatory manual gates, added 2026-12-30 after the NMA-008
+   preflight)** — see `references/prescan-four-checks.md`. Before any topic may be rated
+   ready-to-run/`GO`, assess in the candidates YAML `assessments`:
+   `competitor_actual_coverage` (prior reviews' supplements/subgroup networks read — nodes,
+   trials, outcomes actually covered, not title/abstract scope), `arm_level_background`
+   (per-arm shared background recorded; combination-arm incremental contrasts keep their
+   randomised edge, never collapsed into the main intervention; placebo hubs require
+   equivalent backgrounds), `outcome_definition_strata` (connectivity demonstrated under
+   strict outcome construct/condition/time-point strata; loose merging only as a labelled
+   contrast), and `trial_family_dedup` (reports clustered to trial families by registration/
+   ethics number, centre, authors, arm-level results; shared controls and repeated time
+   points never counted as independent data). Unassessed (`null`) → `PENDING_REVIEW`, never
+   `GO`; `false` → `REJECT` of the scheme as designed (re-scope, then re-assess). Every
+   prescan report carries the gate table (PASS/PARTIAL/FAIL/NOT TESTED + evidence) from
+   that reference.
 1. Read `TOPIC.txt` and restate the question in PICO or PECO form.
 2. Define primary and secondary outcomes, time horizon, and effect measures.
    - Write to `01_protocol/pico.yaml` (L10-14: outcomes.primary/secondary fields)
@@ -99,11 +115,13 @@ Turn the raw topic into a formal protocol and a search-ready research question.
   exclude terms, key trials, manual gates, adjudications).
 - `references/pico-template.yaml` provides a structured PICO scaffold.
 - `references/analysis-type-decision-template.md` documents the two-stage NMA vs Pairwise decision.
+- `references/prescan-four-checks.md` — the four mandatory prescan checks and gate table (Stage 00).
 
 ## Validation
 
 - The competitor scan's latest decision for the chosen topic is `GO` (or a documented, adjudicated
-  exception in `decision-log.md`); an `UNKNOWN` is never a pass.
+  exception in `decision-log.md`); an `UNKNOWN` is never a pass. `GO` requires all seven manual
+  gates assessed `true`, including the four prescan checks.
 - Ensure each protocol file is consistent and non-contradictory.
 - Record all assumptions in `01_protocol/decision-log.md`.
 

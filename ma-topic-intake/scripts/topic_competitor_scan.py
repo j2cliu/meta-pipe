@@ -14,10 +14,18 @@ Decision rule (first match wins):
     any required search failed            -> UNKNOWN          (never read a failure as zero hits)
     overlapping active protocol           -> HOLD_OR_REJECT
     equivalent recent SR/NMA              -> REJECT
-    connected RCT network      == false   -> REJECT
-    transitivity defensible    == false   -> REJECT
-    substantive novelty        == false   -> REJECT
-    any of those three not yet assessed   -> PENDING_REVIEW   (scan clean; human gates open)
+    any manual gate            == false   -> REJECT   (scheme as designed; re-scope and re-assess)
+    any manual gate not yet assessed      -> PENDING_REVIEW   (scan clean; human gates open)
+
+Manual gates (assessments in the candidates YAML; null = not assessed, never GO):
+connected_rct_network, transitivity, substantive_novelty, plus the four prescan checks added
+2026-12-30 after the NMA-008 preflight (see references/prescan-four-checks.md):
+competitor_actual_coverage (read supplements/subgroup networks of prior reviews, not just
+title/abstract scope), arm_level_background (per-arm shared background; combination-arm
+incremental contrasts keep their randomised edge; placebo hubs need equivalent backgrounds),
+outcome_definition_strata (connectivity under strict outcome/time-point strata, not loose
+merging), trial_family_dedup (reports clustered to trial families; shared controls and
+repeated time points never counted as independent data).
     otherwise                             -> GO
 
 Overlap is judged on titles (all that the registries' public searches return): HIGH when a title
@@ -100,7 +108,9 @@ REVIEW_FILTER = (
     '("network meta-analysis"[tiab] OR "meta-analysis"[tiab] OR "systematic review"[tiab] '
     "OR meta-analysis[pt] OR systematic review[pt])"
 )
-MANUAL_GATES = ("connected_rct_network", "transitivity", "substantive_novelty")
+MANUAL_GATES = ("connected_rct_network", "transitivity", "substantive_novelty",
+                "competitor_actual_coverage", "arm_level_background",
+                "outcome_definition_strata", "trial_family_dedup")
 
 
 class SearchFailed(RuntimeError):
@@ -722,10 +732,16 @@ def decide(failures: list[str], active: list[dict], equivalent: list[dict], gate
         return "REJECT", [f"equivalent recent review PMID {r['pmid']} ({r['pubdate'][:10]}): {r['title']}" for r in equivalent]
     labels = {"connected_rct_network": "no connected RCT network",
               "transitivity": "transitivity not clinically defensible",
-              "substantive_novelty": "no substantive novelty"}
-    for gate in MANUAL_GATES:
-        if gates.get(gate) is False:
-            return "REJECT", [labels[gate]]
+              "substantive_novelty": "no substantive novelty",
+              "competitor_actual_coverage": "prior reviews already cover the proposed comparison "
+                                            "(supplement/subgroup networks checked)",
+              "arm_level_background": "connectivity depends on collapsing combination arms or "
+                                      "non-equivalent control backgrounds",
+              "outcome_definition_strata": "network only connects under loose outcome/time-point merging",
+              "trial_family_dedup": "counts/connectivity depend on duplicate reports of the same trial family"}
+    failed = [labels[g] for g in MANUAL_GATES if gates.get(g) is False]
+    if failed:
+        return "REJECT", failed
     reasons = []
     if unadjudicated:
         ids = [(h.get("accession_number") or f"PMID:{h.get('pmid')}")
@@ -746,7 +762,9 @@ def decide(failures: list[str], active: list[dict], equivalent: list[dict], gate
 CSV_COLUMNS = [
     "id", "decision", "manuscript_title", "pico", "unique_rcts", "key_trials", "network_nodes",
     "network_connected", "latest_nma", "previous_search_cutoff", "prospero_hits_high", "inplasy_hits_high", "osf_hits_high", "registrations_high_unique", "active_competitors",
-    "equivalent_reviews", "needs_adjudication", "transitivity", "substantive_novelty", "journal_fit", "execution_burden",
+    "equivalent_reviews", "needs_adjudication", "transitivity", "substantive_novelty",
+    "competitor_actual_coverage", "arm_level_background", "outcome_definition_strata", "trial_family_dedup",
+    "journal_fit", "execution_burden",
     "reasons", "scanned_at",
 ]
 
@@ -780,6 +798,10 @@ def to_row(cand: dict, res: CandidateResult, scanned_at: str) -> dict:
         "needs_adjudication": "; ".join(h.get("accession_number") or f"PMID {h.get('pmid')}" for h in res.needs_adjudication),
         "transitivity": a.get("transitivity"),
         "substantive_novelty": a.get("substantive_novelty"),
+        "competitor_actual_coverage": a.get("competitor_actual_coverage"),
+        "arm_level_background": a.get("arm_level_background"),
+        "outcome_definition_strata": a.get("outcome_definition_strata"),
+        "trial_family_dedup": a.get("trial_family_dedup"),
         "journal_fit": a.get("journal_fit", ""),
         "execution_burden": a.get("execution_burden", ""),
         "reasons": " || ".join(res.reasons),

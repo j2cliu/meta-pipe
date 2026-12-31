@@ -62,6 +62,7 @@
 - [ ] Run the competitor scan (`ma-topic-intake/scripts/topic_competitor_scan.py`, see `ma-topic-intake/SKILL.md` Step 0): PROSPERO + INPLASY + OSF protocols + PubMed SR/MA/NMA. Decision must be `GO`; `UNKNOWN` (failed, truncated or unverified search) is **not** a pass
 - [ ] Search the Cochrane Library for existing systematic reviews or NMAs on the exact same PICO published within the last 24 months (not covered by the scan)
 - [ ] If a recent Cochrane review or high-quality NMA exists, explicitly document the **incremental value** that justifies a new synthesis (e.g., pivotal newer Phase III trials after the prior cutoff, formal Component NMA, stricter estimand/time-zero transitivity, or previously unsynthesised endpoints) — otherwise **REVISE** the question or **STOP**
+- [ ] **Competitor actual coverage** (prescan check 1, `prescan-four-checks.md`): for each overlapping prior review, read the supplement/subgroup networks and record nodes, trials, outcomes and cutoff actually covered. Novelty is judged against actual coverage, never the title/abstract scope
 
 ---
 
@@ -84,6 +85,9 @@
 | Intervention          |                   |         |         |
 | Comparator            |                   |         |         |
 | Primary outcome       |                   |         |         |
+| **Outcome definition** (construct/condition/threshold/time point) | | | |
+| **Arm backgrounds** (shared co-interventions per arm) | | | |
+| **Trial family** (registration/ethics no., duplicate reports?) | | | |
 | **HR/RR reported?**   | Yes/No            | Yes/No  | Yes/No  |
 | **95% CI reported?**  | Yes/No            | Yes/No  | Yes/No  |
 | **p-value reported?** | Yes/No            | Yes/No  | Yes/No  |
@@ -232,6 +236,16 @@ graph TD
 - Literature recency: [X]/2
 - Precedent: [X]/2
 
+## Prescan Gate Table
+
+| Gate | PASS / PARTIAL / FAIL / NOT TESTED | Evidence |
+| --- | --- | --- |
+| Competitor actual coverage | | |
+| Arm-level background & combination arms | | |
+| Outcome-definition strata | | |
+| Trial-family deduplication | | |
+| Connected RCT network / transitivity / novelty | | |
+
 ## Decision Rationale
 
 [2-3 sentences explaining the decision]
@@ -284,6 +298,13 @@ graph TD
 - ✅ Transitivity assumption plausible (see checklist below)
 - ✅ Sufficient data for each comparison
 - ✅ >70% comparative studies (RCTs or controlled designs)
+
+**Prescan four checks** (must pass before rating any topic ready-to-run; full spec and gate
+table in `prescan-four-checks.md`): competitor actual coverage, arm-level background &
+combination arms (incremental contrasts keep their randomised edge; placebo hubs need
+equivalent backgrounds), outcome-definition strata (strict connectivity, loose merging only
+as labelled contrast), trial-family deduplication. Any FAIL → original scheme NO-GO;
+any NOT TESTED/PARTIAL → at most CONDITIONAL_GO.
 
 **Transitivity pre-assessment** (must pass before confirming NMA):
 

@@ -212,6 +212,12 @@ def test_setting_is_required_for_high_when_given():
     ([], [], [], {"connected_rct_network": True, "transitivity": False}, [], "REJECT"),
     ([], [], [], {"connected_rct_network": True, "transitivity": True, "substantive_novelty": False}, [], "REJECT"),
     ([], [], [], {"connected_rct_network": True, "transitivity": None}, [], "PENDING_REVIEW"),
+    # four prescan checks (2026-12-30): false rejects the scheme, unassessed blocks GO
+    ([], [], [], {**dict.fromkeys(tcs.MANUAL_GATES, True), "competitor_actual_coverage": False}, [], "REJECT"),
+    ([], [], [], {**dict.fromkeys(tcs.MANUAL_GATES, True), "arm_level_background": False}, [], "REJECT"),
+    ([], [], [], {**dict.fromkeys(tcs.MANUAL_GATES, True), "outcome_definition_strata": False}, [], "REJECT"),
+    ([], [], [], {**dict.fromkeys(tcs.MANUAL_GATES, True), "trial_family_dedup": False}, [], "REJECT"),
+    ([], [], [], {"connected_rct_network": True, "transitivity": True, "substantive_novelty": True}, [], "PENDING_REVIEW"),
     ([], [], [], dict.fromkeys(tcs.MANUAL_GATES, True), [{"accession_number": "CRD1"}], "PENDING_REVIEW"),
     ([], [], [], dict.fromkeys(tcs.MANUAL_GATES, True), [], "GO"),
 ])
