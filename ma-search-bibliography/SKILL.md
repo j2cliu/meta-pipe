@@ -164,6 +164,7 @@ face value. `--with 'bibtexparser<2' --with requests` also works but pins versio
 - `scripts/expand_terms.py` expands PICO terms using MeSH and optional Emtree synonyms.
 - `scripts/run_multi_db_search.py` runs multi-DB search, merge, and counts.
 - `scripts/multi_db_dedupe.py` merges and deduplicates multiple BibTeX files.
+- `scripts/pool_integrity_gate.py` fail-closed integrity gates for a merged pool CSV (identifier conflicts, inherited exclusion flags, DOI cross-validation, count reconciliation); run after merge/dedup, before reporting any pool size. See `references/pool-integrity-gates.md`.
 - `scripts/db_counts.py` summarizes per-database counts for PRISMA.
 - `scripts/search_report.py` generates a per-database query + count report.
 - `scripts/search_audit.py` generates a JSON audit with query hashes and parameters.
@@ -184,6 +185,7 @@ face value. `--with 'bibtexparser<2' --with requests` also works but pins versio
 
 ### Reference Documentation
 
+- `references/pool-integrity-gates.md` documents the four fail-closed pool gates and the field report behind them.
 - `references/pubmed-eutils.md` summarizes the E-utilities workflow.
 - `references/database-auth.md` summarizes authentication per database.
 - `references/emtree-synonyms-template.csv` provides a template for Emtree synonyms.
